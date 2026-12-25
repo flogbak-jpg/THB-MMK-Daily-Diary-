@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b35">
+<title>ဘတ်-ကျပ် မှတ်တမ်း</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#172522;--muted:#63736e;--green:#176b54;--line:#dce6e1;--red:#b33a36;--gold:#9b6a13}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;font-size:15px}
+header{background:#123b35;color:#fff;padding:22px 16px 18px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:#c7ddd5;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 12px 40px}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;white-space:nowrap;font-weight:600}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #173b3510}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin:0 0 11px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #cbd8d2;border-radius:10px;padding:11px;font:inherit;background:#fff;color:var(--ink);min-height:44px}textarea{min-height:65px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--green);color:#fff;padding:12px 15px;font:inherit;font-weight:700;width:100%;min-height:45px}.btn.secondary{background:#e8f0ec;color:#174d3e}.btn.danger{background:#fff0ef;color:var(--red);width:auto;padding:7px 10px;min-height:34px;font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f6faf8;border:1px solid var(--line);border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:20px;margin-top:5px;overflow-wrap:anywhere}.positive{color:var(--green)}.negative{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:650}.tablewrap{overflow-x:auto}.item{border-top:1px solid var(--line);padding:11px 0}.item:first-child{border-top:0}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.pill{display:inline-block;background:#e8f0ec;color:#205744;border-radius:30px;padding:3px 8px;font-size:11px}.notice{background:#fff8e8;border:1px solid #f0dfb7;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;color:#684b13}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.stat strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header><h1>ဘတ် ↔ ကျပ် ငွေလဲမှတ်တမ်း</h1><p>နေ့စဉ်ဈေးနှုန်း • ငွေလဲမှတ်တမ်း • အမြတ်/အရှုံးတွက်ချက်မှု</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="home">အကျဉ်းချုပ်</button>
+<button class="tab" data-tab="rates">နေ့စဉ်ဈေး</button>
+<button class="tab" data-tab="trades">ငွေလဲမှတ်တမ်း</button>
+<button class="tab" data-tab="calc">အမြတ်တွက်</button>
+<button class="tab" data-tab="backup">Backup</button>
+</div>
+
+<section id="home" class="panel active">
+<div class="card"><h2>လက်ရှိအကျဉ်းချုပ်</h2><div class="stats">
+<div class="stat"><small>မှတ်ထားတဲ့ ဈေးနေ့ရက်</small><strong id="rateCount">0</strong></div>
+<div class="stat"><small>ငွေလဲမှတ်တမ်း</small><strong id="tradeCount">0</strong></div>
+<div class="stat"><small>စုစုပေါင်း ဘတ်→ကျပ်</small><strong id="sumThb">0 ဘတ်</strong></div>
+<div class="stat"><small>စုစုပေါင်း ကျပ်→ဘတ်</small><strong id="sumMmk">0 ဘတ်</strong></div>
+</div></div>
+<div class="card"><h2>နောက်ဆုံးမှတ်ထားတဲ့ ဈေးနှုန်း</h2><div id="latestRate" class="empty">ဈေးနှုန်း မမှတ်ရသေးပါ။ “နေ့စဉ်ဈေး” မှာ စတင်ထည့်ပါ။</div></div>
+<div class="notice">ဈေးနှုန်းယူနစ် — “ဘတ်ပေး ကျပ်ယူ” မှာ ကျပ် ၁ သိန်းရဖို့ ပေးရမယ့် ဘတ်အရေအတွက်။ “ကျပ်ပေး ဘတ်ယူ” မှာ ကျပ် ၁ သိန်းပေးရင် ရမယ့် ဘတ်အရေအတွက်။ ဥပမာ 618 နှင့် 606 ဟု ထည့်ပါ။</div>
+</section>
+
+<section id="rates" class="panel">
+<div class="card"><h2>နေ့စဉ်ဈေးနှုန်း အသစ်ထည့်ရန်</h2>
+<div class="field"><label>ရက်စွဲ</label><input id="rDate" type="date"></div>
+<div class="grid">
+<div class="field"><label>ဘတ်ပေး ကျပ်ယူ</label><input id="rSell" type="number" inputmode="decimal" placeholder="ဥပမာ 618"></div>
+<div class="field"><label>ကျပ်ပေး ဘတ်ယူ</label><input id="rBuy" type="number" inputmode="decimal" placeholder="ဥပမာ 606"></div>
+</div>
+<div class="grid">
+<div class="field"><label>ကန့်သတ်ချက် / ပမာဏ</label><input id="rLimit" placeholder="ဥပမာ ၁၀ သိန်းအထက်"></div>
+<div class="field"><label>ဆိုင် / အချိန်</label><input id="rSource" placeholder="ဆိုင်အမည်၊ အချိန်"></div>
+</div>
+<div class="field"><label>မှတ်ချက်</label><textarea id="rNote" placeholder="ဝန်ဆောင်ခ၊ အခြားအချက်များ"></textarea></div>
+<button class="btn" id="saveRate">ဈေးနှုန်း သိမ်းမယ်</button>
+<p class="hint">တစ်ရက်တည်းမှာ ဈေးနှုန်းအကြိမ်များစွာ မှတ်နိုင်ပါတယ်။</p></div>
+<div class="card"><h2>ဈေးနှုန်းမှတ်တမ်း</h2><div id="rateList" class="empty">မှတ်တမ်း မရှိသေးပါ။</div></div>
+</section>
+
+<section id="trades" class="panel">
+<div class="card"><h2>တကယ်လဲခဲ့တဲ့ ငွေမှတ်တမ်း</h2>
+<div class="field"><label>ရက်စွဲ</label><input id="tDate" type="date"></div>
+<div class="field"><label>ငွေလဲတဲ့ ဦးတည်ချက်</label><select id="tDir"><option value="toMMK">ဘတ်ပေး → ကျပ်ယူ</option><option value="toTHB">ကျပ်ပေး → ဘတ်ယူ</option></select></div>
+<div class="field"><label id="amountLabel">ပေးလိုက်တဲ့ ဘတ်ပမာဏ</label><input id="tAmount" type="number" inputmode="decimal" placeholder="ဥပမာ 10000"></div>
+<div class="field"><label id="tradeRateLabel">ဘတ်ပေး ကျပ်ယူနှုန်း (၁ သိန်းရဖို့ ဘတ်)</label><input id="tRate" type="number" inputmode="decimal" placeholder="ဥပမာ 618"></div>
+<div class="field"><label>ဝန်ဆောင်ခ (ရလဒ်ငွေကြေးအတိုင်း)</label><input id="tFee" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>ဆိုင် / မှတ်ချက်</label><input id="tNote" placeholder="မှတ်ချက်"></div>
+<div class="stat"><small>ခန့်မှန်းရရှိမည့်ငွေ</small><strong id="tradePreview">—</strong></div><br>
+<button class="btn" id="saveTrade">ငွေလဲမှတ်တမ်း သိမ်းမယ်</button>
+</div>
+<div class="card"><h2>ငွေလဲခဲ့တဲ့ မှတ်တမ်းများ</h2><div id="tradeList" class="empty">မှတ်တမ်း မရှိသေးပါ။</div></div>
+</section>
+
+<section id="calc" class="panel">
+<div class="card"><h2>ဘတ် → ကျပ် → ဘတ် ပြန်လဲ အမြတ်/အရှုံး</h2>
+<p class="hint">အစက ဘတ်ငွေ ဘယ်လောက်ရှိခဲ့သလဲ၊ ကျပ်ပြောင်းတဲ့နှုန်းနဲ့ ဘတ်ပြန်ဝယ်တဲ့နှုန်းကို ထည့်ပါ။</p>
+<div class="field"><label>မူလဘတ်ငွေ</label><input id="cStart" type="number" inputmode="decimal" value="10000"></div>
+<div class="grid">
+<div class="field"><label>ဘတ်ပေး ကျပ်ယူနှုန်း</label><input id="cSell" type="number" inputmode="decimal" value="618"></div>
+<div class="field"><label>ကျပ်ပေး ဘတ်ယူနှုန်း</label><input id="cBuy" type="number" inputmode="decimal" value="606"></div>
+</div>
+<div class="field"><label>စုစုပေါင်း အခကြေးငွေ (ဘတ်)</label><input id="cFee" type="number" inputmode="decimal" value="0"></div>
+<div class="stat"><small>ကျပ်ပြောင်းပြီး ရရှိမည့် MMK</small><strong id="cMMK">—</strong></div><br>
+<div class="stat"><small>အဲဒီကျပ်နဲ့ ဘတ်ပြန်ဝယ်ရင် ရမည့် THB</small><strong id="cBack">—</strong></div><br>
+<div class="stat"><small>မူလဘတ်နဲ့ နှိုင်းယှဉ် အမြတ်/အရှုံး</small><strong id="cProfit">—</strong></div>
+<div class="notice" style="margin-top:12px">တွက်ချက်ပုံ — ရရှိတဲ့ကျပ် = မူလဘတ် ÷ ဘတ်ပေးကျပ်ယူနှုန်း × ၁၀၀,၀၀၀။ ပြန်ရမယ့်ဘတ် = ရရှိတဲ့ကျပ် ÷ ၁၀၀,၀၀၀ × ကျပ်ပေးဘတ်ယူနှုန်း။</div>
+</div>
+</section>
+
+<section id="backup" class="panel">
+<div class="card"><h2>ဒေတာ Backup / Restore</h2><p class="hint">ဒီ App ရဲ့မှတ်တမ်းတွေကို လက်ရှိဖုန်း Browser ထဲမှာပဲ သိမ်းထားပါတယ်။ ဖုန်းပျောက်ခြင်း၊ Browser data ဖျက်ခြင်းမဖြစ်အောင် မကြာခဏ Backup ထုတ်ပါ။</p>
+<div class="actions"><button class="btn" id="exportBtn">Backup JSON ထုတ်မယ်</button><button class="btn secondary" id="csvBtn">CSV ထုတ်မယ်</button></div><br>
+<div class="field"><label>Backup JSON ဖိုင် ပြန်ထည့်ရန်</label><input id="importFile" type="file" accept=".json,application/json"></div>
+<button class="btn secondary" id="importBtn">Backup ပြန်ထည့်မယ်</button>
+<p class="hint">Restore လုပ်လျှင် လက်ရှိမှတ်တမ်းများကို Backup ဖိုင်ထဲကဒေတာနဲ့ အစားထိုးပါမယ်။</p>
+</div>
+<div class="card"><h2>ဒေတာရှင်းရန်</h2><p class="hint">ဤလုပ်ဆောင်ချက်သည် ဈေးနှုန်းနှင့် ငွေလဲမှတ်တမ်းအားလုံးကို ဖျက်ပစ်မည်။ Backup ထုတ်ပြီးမှ လုပ်ပါ။</p><button class="btn danger" id="clearBtn">မှတ်တမ်းအားလုံး ဖျက်မယ်</button></div>
+</section>
+<div class="footer">ဘတ်-ကျပ် မှတ်တမ်း App • ကိုယ်ပိုင်မှတ်တမ်းအတွက်သာ</div>
+</main>
+<script>
+const KEY='thb_mmk_diary_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"rates":[],"trades":[]}');
+const $=id=>document.getElementById(id);
+const n=x=>Number(x||0);
+const fmt=(x,d=2)=>Number(x||0).toLocaleString('en-US',{maximumFractionDigits:d});
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$('rDate').value=today();$('tDate').value=today();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function tab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===name))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+$('saveRate').onclick=()=>{let s=n($('rSell').value),b=n($('rBuy').value);if(!s&&!b)return alert('ဈေးနှုန်း အနည်းဆုံးတစ်ခု ထည့်ပါ။');db.rates.unshift({id:Date.now(),date:$('rDate').value,sell:s,buy:b,limit:$('rLimit').value,source:$('rSource').value,note:$('rNote').value});save();$('rSell').value='';$('rBuy').value='';$('rLimit').value='';$('rSource').value='';$('rNote').value='';alert('ဈေးနှုန်း သိမ်းပြီးပါပြီ။')};
+function tradeCalc(){let dir=$('tDir').value,a=n($('tAmount').value),r=n($('tRate').value),fee=n($('tFee').value);let out=dir==='toMMK'?(r?a/r*100000-fee:0):(a/100000*r-fee);$('tradePreview').textContent=(!a||!r)?'—':fmt(out)+(dir==='toMMK'?' ကျပ်':' ဘတ်')}
+$('tDir').onchange=()=>{let d=$('tDir').value;$('amountLabel').textContent=d==='toMMK'?'ပေးလိုက်တဲ့ ဘတ်ပမာဏ':'ပေးလိုက်တဲ့ မြန်မာကျပ်ပမာဏ';$('tradeRateLabel').textContent=d==='toMMK'?'ဘတ်ပေး ကျပ်ယူနှုန်း (၁ သိန်းရဖို့ ဘတ်)':'ကျပ်ပေး ဘတ်ယူနှုန်း (၁ သိန်းပေးရင် ရမယ့်ဘတ်)';tradeCalc()};
+['tAmount','tRate','tFee'].forEach(id=>$(id).oninput=tradeCalc);
+$('saveTrade').onclick=()=>{let dir=$('tDir').value,a=n($('tAmount').value),r=n($('tRate').value),fee=n($('tFee').value);if(!a||!r)return alert('ပမာဏနဲ့ ဈေးနှုန်း ထည့်ပါ။');let gross=dir==='toMMK'?a/r*100000:a/100000*r,out=gross-fee;if(out<0)return alert('ဝန်ဆောင်ခက ရရှိမယ့်ငွေထက် များနေပါတယ်။');db.trades.unshift({id:Date.now(),date:$('tDate').value,dir,amount:a,rate:r,fee,out,note:$('tNote').value});save();$('tAmount').value='';$('tRate').value='';$('tFee').value='0';$('tNote').value='';tradeCalc();alert('ငွေလဲမှတ်တမ်း သိမ်းပြီးပါပြီ။')};
+function calc(){let a=n($('cStart').value),s=n($('cSell').value),b=n($('cBuy').value),fee=n($('cFee').value);let mmk=s?a/s*100000:0,back=mmk/100000*b-fee,p=back-a;$('cMMK').textContent=fmt(mmk,0)+' ကျပ်';$('cBack').textContent=fmt(back)+' ဘတ်';$('cProfit').textContent=(p>=0?'+':'')+fmt(p)+' ဘတ် ('+(a?p/a*100:0).toFixed(2)+'%)';$('cProfit').className=p>=0?'positive':'negative'}
+['cStart','cSell','cBuy','cFee'].forEach(id=>$(id).oninput=calc);calc();
+function render(){
+$('rateCount').textContent=db.rates.length;$('tradeCount').textContent=db.trades.length;
+let thb=db.trades.filter(t=>t.dir==='toMMK').reduce((a,t)=>a+t.amount,0),mmk=db.trades.filter(t=>t.dir==='toTHB').reduce((a,t)=>a+t.out,0);
+$('sumThb').textContent=fmt(thb)+' ဘတ်';$('sumMmk').textContent=fmt(mmk)+' ဘတ်';
+let lr=db.rates[0];$('latestRate').innerHTML=lr?`<b>${lr.date}</b><div class="grid" style="margin-top:8px"><div>ဘတ်ပေး ကျပ်ယူ<br><strong>${lr.sell||'—'}</strong></div><div>ကျပ်ပေး ဘတ်ယူ<br><strong>${lr.buy||'—'}</strong></div></div><div class="hint">${esc(lr.limit||'')} ${esc(lr.source||'')}</div>`:'ဈေးနှုန်း မမှတ်ရသေးပါ။';
+$('rateList').innerHTML=db.rates.length?db.rates.map(r=>`<div class="item"><div class="itemtop"><div><b>${esc(r.date)}</b> <span class="pill">${esc(r.limit||'ကန့်သတ်ချက်မရှိ')}</span><div style="margin-top:6px">ဘတ်ပေး ကျပ်ယူ: <b>${r.sell||'—'}</b> &nbsp; | &nbsp; ကျပ်ပေး ဘတ်ယူ: <b>${r.buy||'—'}</b></div><div class="hint">${esc(r.source||'')} ${esc(r.note||'')}</div></div><button class="btn danger" onclick="del('rates',${r.id})">ဖျက်</button></div></div>`).join(''):'<div class="empty">ဈေးနှုန်း မရှိသေးပါ။</div>';
+$('tradeList').innerHTML=db.trades.length?db.trades.map(t=>`<div class="item"><div class="itemtop"><div><b>${esc(t.date)}</b> <span class="pill">${t.dir==='toMMK'?'ဘတ် → ကျပ်':'ကျပ် → ဘတ်'}</span><div style="margin-top:5px">ပေး: ${fmt(t.amount)} ${t.dir==='toMMK'?'ဘတ်':'ကျပ်'}</div><div>နှုန်း: ${t.rate} | ရ: <b>${fmt(t.out)} ${t.dir==='toMMK'?'ကျပ်':'ဘတ်'}</b></div><div class="hint">အခ ${fmt(t.fee)} • ${esc(t.note||'')}</div></div><button class="btn danger" onclick="del('trades',${t.id})">ဖျက်</button></div></div>`).join(''):'<div class="empty">ငွေလဲမှတ်တမ်း မရှိသေးပါ။</div>';
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.del=(kind,id)=>{if(confirm('ဒီမှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား။')){db[kind]=db[kind].filter(x=>x.id!==id);save()}};
+$('exportBtn').onclick=()=>download('thb-mmk-backup-'+today()+'.json',JSON.stringify(db,null,2),'application/json');
+$('csvBtn').onclick=()=>{let rows=[['type','date','direction','amount','rate','fee','output','note']];db.rates.forEach(r=>rows.push(['rate',r.date,'', '',`sell=${r.sell};buy=${r.buy}`,'','',`${r.limit||''} ${r.source||''} ${r.note||''}`]));db.trades.forEach(t=>rows.push(['trade',t.date,t.dir,t.amount,t.rate,t.fee,t.out,t.note||'']));let csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('thb-mmk-records-'+today()+'.csv',csv,'text/csv;charset=utf-8')};
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('importBtn').onclick=()=>{let f=$('importFile').files[0];if(!f)return alert('Backup JSON ဖိုင်ရွေးပါ။');let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!Array.isArray(x.rates)||!Array.isArray(x.trades))throw 0;if(!confirm('လက်ရှိမှတ်တမ်းကို Backup ဒေတာနဲ့ အစားထိုးမှာ သေချာပါသလား။'))return;db=x;save();alert('Backup ပြန်ထည့်ပြီးပါပြီ။')}catch(e){alert('ဖိုင်မှားနေပါတယ်။ မှန်ကန်တဲ့ Backup JSON ကိုရွေးပါ။')}};rd.readAsText(f)};
+$('clearBtn').onclick=()=>{if(confirm('မှတ်တမ်းအားလုံးကို အပြီးဖျက်မှာ သေချာပါသလား။ Backup ထုတ်ပြီးပြီလား။')){db={rates:[],trades:[]};save()}};
+render();
+</script>
+</body></html>
